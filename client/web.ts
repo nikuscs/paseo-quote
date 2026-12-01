@@ -28,8 +28,12 @@ import { formatQuote, formatReply, joinParagraph, type QuoteSource } from "./for
 
 /** One chat transcript. Inactive tabs keep theirs mounted with `display: none`. */
 const CHAT_SCROLL = '[data-testid="agent-chat-scroll"]';
-/** The composer textarea. Every retained chat has one, visible or not. */
-const COMPOSER = "textarea[data-composer-input]";
+/**
+ * The composer input. Every retained chat has one, visible or not. Stock Paseo
+ * renders a textarea; builds with the rich composer render a Tiptap
+ * contenteditable with the same attribute.
+ */
+const COMPOSER = "[data-composer-input]";
 /** A split-view pane; its tab row names the agent whose chat it shows. */
 const PANE = '[data-testid^="workspace-pane-"]';
 const ACTIVE_AGENT_TAB = '[data-testid^="workspace-tab-agent_"][aria-selected="true"]';
@@ -132,6 +136,38 @@ interface DomTextArea extends DomElement {
   setSelectionRange(start: number, end: number): void;
 }
 
+/** The slice of the Tiptap/ProseMirror editor the rich composer exposes on its DOM node. */
+interface PmNode {
+  readonly content: { readonly size: number };
+  readonly childCount: number;
+  readonly textContent: string;
+  forEach(fn: (child: PmNode) => void): void;
+  slice(from: number, to: number): unknown;
+}
+interface PmSchema {
+  node(type: string, attrs: null, content?: PmNode | PmNode[]): PmNode;
+  text(text: string): PmNode;
+}
+interface PmTransaction {
+  replaceRange(from: number, to: number, slice: unknown): PmTransaction;
+}
+interface RichEditor {
+  readonly isDestroyed: boolean;
+  readonly isEditable: boolean;
+  readonly schema: PmSchema;
+  readonly state: { readonly doc: PmNode };
+  chain(): RichChain;
+}
+interface RichChain {
+  command(fn: (props: { tr: PmTransaction }) => boolean): RichChain;
+  focus(position: "end", options?: { scrollIntoView?: boolean }): RichChain;
+  run(): boolean;
+}
+interface DomRichInput extends DomElement {
+  readonly editor?: RichEditor;
+}
+type ComposerInput = DomTextArea | DomRichInput;
+
 interface DomRange {
   readonly startContainer: DomNode;
   readonly endContainer: DomNode;
@@ -211,7 +247,7 @@ interface Snapshot {
   last: DomRect;
   /** Where the selection's text is taken from; supplies the popup colors. */
   anchor: DomElement;
-  composer: DomTextArea | null;
+  composer: ComposerInput | null;
   agentId: string | null;
 }
 
@@ -249,7 +285,7 @@ function readSnapshot(ignore: DomElement): Snapshot | null {
     first,
     last,
     anchor: start,
-    composer: usableComposer(nearestUnique(transcript, COMPOSER) as DomTextArea | null),
+    composer: usableComposer(nearestUnique(transcript, COMPOSER)),
     agentId: agentIdOf(nearestUnique(transcript, ACTIVE_AGENT_TAB)),
   };
 }
@@ -272,8 +308,16 @@ function isVisible(element: DomElement): boolean {
   return element.getClientRects().length > 0;
 }
 
-function usableComposer(input: DomTextArea | null): DomTextArea | null {
-  return input && !input.readOnly && !input.disabled ? input : null;
+function isTextArea(input: ComposerInput): input is DomTextArea {
+  return input.matches("textarea");
+}
+
+function usableComposer(input: DomElement | null): ComposerInput | null {
+  if (!input) return null;
+  const composer = input as ComposerInput;
+  if (isTextArea(composer)) return !composer.readOnly && !composer.disabled ? composer : null;
+  const editor = (composer as DomRichInput).editor;
+  return editor && !editor.isDestroyed && editor.isEditable ? composer : null;
 }
 
 function agentIdOf(tab: DomElement | null): string | null {
@@ -322,8 +366,12 @@ function hostMarkdown(target: DomElement): string | null {
  * handler sees a real edit and the step is one undo. The native value setter
  * plus a bubbling `input` event is the fallback; a value check guards both.
  */
-function appendToComposer(input: DomTextArea, snippet: string): boolean {
+function appendToComposer(input: ComposerInput, snippet: string): boolean {
   if (!input.isConnected) return false;
+  return isTextArea(input) ? appendToTextArea(input, snippet) : appendToRichEditor(input, snippet);
+}
+
+function appendToTextArea(input: DomTextArea, snippet: string): boolean {
   const before = input.value;
   const insert = joinParagraph(before, snippet);
   const next = before + insert;
@@ -341,6 +389,43 @@ function appendToComposer(input: DomTextArea, snippet: string): boolean {
   input.setSelectionRange(next.length, next.length);
   input.scrollTop = input.scrollHeight;
   return true;
+}
+
+/** The draft as text, one line per paragraph; a badge-only line counts as non-empty. */
+function draftText(doc: PmNode): string {
+  const lines: string[] = [];
+  doc.forEach((paragraph) => {
+    lines.push(paragraph.childCount > 0 ? paragraph.textContent || "\u00a0" : "");
+  });
+  return lines.join("\n");
+}
+
+/**
+ * The rich composer keeps one paragraph per line, so the text model above maps
+ * onto paragraphs. The insert becomes a slice open at both ends: its first line
+ * joins the last paragraph and every later line starts a new one, exactly as
+ * `before + insert` reads as text. Badge nodes already in the draft stay intact.
+ */
+function appendToRichEditor(input: DomRichInput, snippet: string): boolean {
+  const editor = input.editor;
+  if (!editor || editor.isDestroyed || !editor.isEditable) return false;
+  const before = draftText(editor.state.doc);
+  const lines = joinParagraph(before, snippet).split("\n");
+  const { schema } = editor;
+  const paragraphs = lines.map((line) =>
+    schema.node("paragraph", null, line ? [schema.text(line)] : []),
+  );
+  const fragment = schema.node("doc", null, paragraphs);
+  const slice = fragment.slice(1, fragment.content.size - 1);
+  return editor
+    .chain()
+    .command(({ tr }) => {
+      const end = editor.state.doc.content.size - 1;
+      tr.replaceRange(end, end, slice);
+      return true;
+    })
+    .focus("end", { scrollIntoView: true })
+    .run();
 }
 
 // ---------------------------------------------------------------------------
@@ -395,7 +480,7 @@ function applyPalette(host: DomElement, anchor: DomElement): void {
     ["--pq-field", css(background)],
     ["--pq-primary-fg", css(background)],
     ["--pq-danger", dark ? "#f87171" : "#dc2626"],
-    ["--pq-shadow", dark ? "0 12px 32px rgba(0, 0, 0, 0.5)" : "0 12px 32px rgba(0, 0, 0, 0.16)"],
+    ["--pq-shadow", dark ? "0 2px 8px rgba(0, 0, 0, 0.14)" : "0 2px 8px rgba(0, 0, 0, 0.06)"],
     ["--pq-font", style.fontFamily || "system-ui, sans-serif"],
   ];
   for (const [name, value] of tokens) host.style.setProperty(name, value);
@@ -432,7 +517,7 @@ const STYLE = `
   user-select: none;
   -webkit-user-select: none;
 }
-.bar { display: flex; align-items: center; gap: 2px; padding: 3px; }
+.bar { display: flex; align-items: center; gap: 2px; padding: 2px; }
 .card { display: none; flex-direction: column; gap: 8px; padding: 10px; width: min(440px, calc(100vw - 16px)); }
 .panel[data-mode="card"] .bar { display: none; }
 .panel[data-mode="card"] .card { display: flex; }
@@ -443,7 +528,7 @@ button {
   gap: 6px;
   flex: 0 0 auto;
   margin: 0;
-  padding: 5px 9px;
+  padding: 3px 8px;
   border: 0;
   border-radius: 7px;
   background: transparent;
@@ -456,7 +541,7 @@ button {
 button:hover:not(:disabled) { background: var(--pq-hover); }
 button:disabled { opacity: 0.4; cursor: default; }
 button[hidden] { display: none; }
-.icon-only { padding: 5px 7px; }
+.icon-only { padding: 3px 6px; }
 .divider { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--pq-border); }
 .quote {
   max-height: 54px;
@@ -513,8 +598,27 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 /** Installs the selection bar. Returns cleanup; a no-op off the web. */
+/**
+ * Every connected host serves this plugin, and the app installs each host's
+ * client into the same window. Installations register here and only the newest
+ * live one shows its bar, so stacked hosts never draw overlapping bars.
+ */
+const BAR_REGISTRY = "__paseoQuoteSelectionBars";
+
+function barRegistry(): object[] {
+  const scope = globalThis as unknown as Record<string, object[] | undefined>;
+  return (scope[BAR_REGISTRY] ??= []);
+}
+
 export function installSelectionBar(client: PluginClientContext): () => void {
   if (Platform.OS !== "web" || typeof document === "undefined") return () => {};
+
+  const registration = {};
+  barRegistry().push(registration);
+  const ownsBar = () => {
+    const bars = barRegistry();
+    return bars[bars.length - 1] === registration;
+  };
 
   const host = document.createElement("div");
   host.setAttribute("data-paseo-quote", "");
@@ -789,6 +893,10 @@ export function installSelectionBar(client: PluginClientContext): () => void {
 
   const sync = () => {
     pending = 0;
+    if (!ownsBar()) {
+      if (mode !== "hidden") hide();
+      return;
+    }
     if (mode === "reply" || mode === "side") return;
     const next = readSnapshot(host);
     if (next) showBar(next);
@@ -843,5 +951,8 @@ export function installSelectionBar(client: PluginClientContext): () => void {
     panel.removeEventListener("click", onPanelClick);
     field.removeEventListener("keydown", onFieldKeyDown);
     host.remove();
+    const bars = barRegistry();
+    const index = bars.indexOf(registration);
+    if (index >= 0) bars.splice(index, 1);
   };
 }

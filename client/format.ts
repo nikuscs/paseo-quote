@@ -20,9 +20,12 @@ export function formatQuote(source: QuoteSource): string {
   const code = source.code;
   // Code keeps its indentation; prose loses the stray spaces a drag picks up.
   const text = code ? normalize(source.text) : normalize(source.text).trim();
+  // Fenced code stays inside the blockquote so it reads as quoted, not as code the user wrote.
   if (code && text.includes("\n")) {
     const fence = text.includes("```") ? "````" : "```";
-    return `${fence}${code.language ?? ""}\n${text}\n${fence}`;
+    return [`${fence}${code.language ?? ""}`, ...text.split("\n"), fence]
+      .map((line) => (line ? `> ${line}` : ">"))
+      .join("\n");
   }
   const body = code ? "`" + text.replace(/`/g, "\\`") + "`" : text;
   return body
