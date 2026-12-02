@@ -1,7 +1,9 @@
 # Quote for Paseo
 
-Reply to a piece of an agent's answer instead of the whole thing. Select text in a chat and a
-small bar appears above it.
+Reply to a piece of an agent's answer instead of the whole thing. On desktop and web, select text
+in a chat and a small bar appears above it: **Quote**, then icons for Reply, Side chat and Copy,
+and an arrow that opens your follow-up phrases. On iOS and Android, a **Quote** pill above the
+message box opens a quote sheet.
 
 ![The selection bar above highlighted chat text](images/01-selection-bar.png)
 
@@ -30,6 +32,19 @@ the main chat and is archived with it.
 
 ![A side chat in the right-hand panel](images/04-side-chat.png)
 
+### Phrases
+
+The arrow at the end of the bar lists your follow-up phrases, such as "Can you expand on this?".
+Picking one inserts the quote with the phrase below it, cursor at the end. Manage up to 9 in
+**Settings → Plugins → Follow-up phrases**; they are saved on the host, so every device shares
+them.
+
+### On phones
+
+Phones cannot extend the system selection menu, so a **Quote** pill sits above the message box. It
+opens a sheet where you tap paragraphs or sentences of a reply, page back with **‹ Older** (each
+turn shows the question you asked), edit the quote, and insert it, alone or with a phrase.
+
 ### Copy
 
 Copies the selection as Markdown: lists, tables, emphasis, and code fences survive.
@@ -39,7 +54,7 @@ than a quote.
 
 ## Install
 
-Requires Paseo 0.10.1 or later. Enable plugins under **Settings → Plugins**, then:
+Requires Paseo 0.17.5 or later. Enable plugins under **Settings → Plugins**, then:
 
 ```bash
 paseo plugin install npm:paseo-quote
@@ -54,6 +69,9 @@ writes into its message box. It has no daemon-side code.
 
 | Where        | Key                  | Effect                                        |
 | ------------ | -------------------- | --------------------------------------------- |
+| Bar          | Q                    | Quote                                         |
+| Bar          | R / S / C            | Reply / Side chat / Copy                      |
+| Bar          | 1–9                  | Quote with that phrase                        |
 | Reply field  | Enter                | Send the quote and reply                      |
 | Reply field  | Ctrl/⌘+Enter         | Add the quote and reply to the message box    |
 | Side chat    | Enter                | Ask                                           |
@@ -64,8 +82,8 @@ Dismiss the bar by clicking elsewhere. Esc in the chat itself is Paseo's "interr
 
 ## Limitations
 
-- Desktop and web apps only. iOS and Android route selection through the system menu, which a
-  plugin cannot extend.
+- On iOS and Android you pick from the quote sheet, not a text selection: the system selection
+  menu cannot be extended. Reply and Side chat are desktop and web only.
 - Paseo has no plugin API for the message box, so the plugin works with the app's markup. The
   selectors it relies on are listed at the top of `client/web.ts`; a later Paseo release may need
   an update.
@@ -91,4 +109,5 @@ Install from a local checkout with the parent-and-subpath form instead:
 
 ## License
 
-MIT
+MIT. The phone quote sheet and follow-up phrases come from
+[paseo-reply-quote](https://github.com/NightWatcher314/paseo-reply-quote) (MIT).

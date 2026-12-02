@@ -3,12 +3,15 @@ import { copyText } from "@getpaseo/plugin/client/react-native";
 import { Platform } from "react-native";
 import { sendReply, startSideChat, type SendBehavior } from "./actions";
 import { formatQuote, formatReply, joinParagraph, type QuoteSource } from "./format";
+import type { FollowUp } from "../shared/settings";
 
 /*
- * The selection bar: Quote, Reply, Side chat, and Copy for text selected in a chat.
+ * The selection bar: Quote, Reply, Side chat, Copy, and follow-up phrases for
+ * text selected in a chat. Keys while it shows: Q quote, R reply, S side chat,
+ * C copy, 1–9 quote with a phrase.
  *
  * Web and desktop only. iOS and Android route selection through the platform
- * menu, which a plugin cannot extend.
+ * menu, which a plugin cannot extend; they get the quote sheet instead.
  *
  * Plugins have no composer API and no portal, so this module drives the host
  * DOM directly. Every host selector it relies on is listed below; when a Paseo
@@ -123,6 +126,7 @@ interface DomButton extends DomElement {
 interface DomShadowRoot {
   innerHTML: string;
   querySelector(selector: string): DomElement | null;
+  querySelectorAll(selector: string): ArrayLike<DomElement>;
 }
 
 interface DomTextArea extends DomElement {
@@ -197,7 +201,8 @@ declare const window: DomEventTarget & {
 };
 declare const document: DomEventTarget & {
   readonly body: DomElement;
-  createElement(tag: "div"): DomElement;
+  readonly activeElement: DomElement | null;
+  createElement(tag: "div" | "button" | "span"): DomElement;
   createElement(tag: "textarea"): DomTextArea;
   execCommand(command: "insertText", showUi: boolean, value: string): boolean;
 };
@@ -355,6 +360,14 @@ function hostMarkdown(target: DomElement): string | null {
   }
 }
 
+function isEditable(element: DomElement | null): boolean {
+  if (!element) return false;
+  return (
+    element.matches("input, textarea, select") ||
+    element.closest('[contenteditable=""], [contenteditable="true"]') !== null
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Writing into the composer
 
@@ -496,6 +509,7 @@ const ICON = {
   side: '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
   copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
+  more: '<path d="m6 9 6 6 6-6"/>',
 } as const;
 
 function svg(paths: string): string {
@@ -542,6 +556,13 @@ button:hover:not(:disabled) { background: var(--pq-hover); }
 button:disabled { opacity: 0.4; cursor: default; }
 button[hidden] { display: none; }
 .icon-only { padding: 3px 6px; }
+.more svg { transition: transform 120ms ease; }
+.panel[data-expanded="true"] .more svg { transform: rotate(180deg); }
+.menu { display: none; flex-direction: column; gap: 1px; padding: 2px; border-top: 1px solid var(--pq-border); }
+.panel[data-mode="bar"][data-expanded="true"] .menu { display: flex; }
+.menu button { justify-content: flex-start; max-width: 260px; }
+.menu .label { overflow: hidden; text-overflow: ellipsis; }
+.key { flex: 0 0 auto; min-width: 14px; color: var(--pq-faint); font-size: 11px; font-weight: 500; text-align: center; }
 .divider { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--pq-border); }
 .quote {
   max-height: 54px;
@@ -568,12 +589,14 @@ const MARKUP = `
 <style>${STYLE}</style>
 <div class="panel" data-mode="bar">
   <div class="bar" role="toolbar" aria-label="Selection">
-    <button data-action="quote" title="Quote into the message box">${svg(ICON.quote)}Quote</button>
-    <button data-action="reply" title="Reply to this passage">${svg(ICON.reply)}Reply</button>
-    <button data-action="side" title="Ask about this in a side chat">${svg(ICON.side)}Side chat</button>
-    <span class="divider"></span>
-    <button data-action="copy" class="icon-only" title="Copy as Markdown">${svg(ICON.copy)}</button>
+    <button data-action="quote" title="Quote into the message box (Q)">${svg(ICON.quote)}Quote</button>
+    <button data-action="reply" class="icon-only" title="Reply to this passage (R)" aria-label="Reply">${svg(ICON.reply)}</button>
+    <button data-action="side" class="icon-only" title="Ask about this in a side chat (S)" aria-label="Side chat">${svg(ICON.side)}</button>
+    <button data-action="copy" class="icon-only" title="Copy as Markdown (C)" aria-label="Copy">${svg(ICON.copy)}</button>
+    <span class="divider" data-phrases></span>
+    <button data-action="more" class="icon-only more" data-phrases title="Quote with a phrase (1–9)" aria-label="Quote with a phrase">${svg(ICON.more)}</button>
   </div>
+  <div class="menu" role="menu" aria-label="Quote with a phrase"></div>
   <div class="card">
     <div class="quote"></div>
     <slot name="input"></slot>
@@ -597,7 +620,6 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), Math.max(min, max));
 }
 
-/** Installs the selection bar. Returns cleanup; a no-op off the web. */
 /**
  * Every connected host serves this plugin, and the app installs each host's
  * client into the same window. Installations register here and only the newest
@@ -610,7 +632,15 @@ function barRegistry(): object[] {
   return (scope[BAR_REGISTRY] ??= []);
 }
 
-export function installSelectionBar(client: PluginClientContext): () => void {
+export interface SelectionBarOptions {
+  /** The follow-up phrases to offer, as last loaded. */
+  followUps(): readonly FollowUp[];
+  /** Called when the bar opens, so edited phrases show from the next selection on. */
+  refresh(): void;
+}
+
+/** Installs the selection bar. Returns cleanup; a no-op off the web. */
+export function installSelectionBar(client: PluginClientContext, options: SelectionBarOptions): () => void {
   if (Platform.OS !== "web" || typeof document === "undefined") return () => {};
 
   const registration = {};
@@ -636,6 +666,7 @@ export function installSelectionBar(client: PluginClientContext): () => void {
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = MARKUP;
   const panel = shadow.querySelector(".panel")!;
+  const menu = shadow.querySelector(".menu")!;
   const quotePreview = shadow.querySelector(".quote")!;
   const hint = shadow.querySelector(".hint")!;
   const error = shadow.querySelector(".error")!;
@@ -679,6 +710,7 @@ export function installSelectionBar(client: PluginClientContext): () => void {
   let busy = false;
   let pending = 0;
   let flashTimer = 0;
+  let phrases: readonly FollowUp[] = [];
 
   const setError = (message: string) => {
     error.textContent = message;
@@ -724,14 +756,44 @@ export function installSelectionBar(client: PluginClientContext): () => void {
     field.value = "";
     setError("");
     panel.setAttribute("data-mode", "bar");
+    panel.setAttribute("data-expanded", "false");
     host.style.setProperty("display", "none", "important");
+  };
+
+  /** One menu row per phrase, numbered for its key. */
+  const renderPhrases = (canQuote: boolean) => {
+    phrases = options.followUps().slice(0, 9);
+    menu.innerHTML = "";
+    phrases.forEach((phrase, index) => {
+      const row = document.createElement("button");
+      row.setAttribute("data-action", "phrase");
+      row.setAttribute("data-index", String(index));
+      row.setAttribute("role", "menuitem");
+      row.setAttribute("title", phrase.text);
+      if (!canQuote) row.setAttribute("disabled", "");
+      const key = document.createElement("span");
+      key.setAttribute("class", "key");
+      key.textContent = String(index + 1);
+      const label = document.createElement("span");
+      label.setAttribute("class", "label");
+      label.textContent = phrase.label;
+      row.appendChild(key);
+      row.appendChild(label);
+      menu.appendChild(row);
+    });
+    for (const element of Array.from(shadow.querySelectorAll("[data-phrases]"))) {
+      element.hidden = phrases.length === 0;
+    }
   };
 
   const showBar = (next: Snapshot) => {
     snapshot = next;
     mode = "bar";
     panel.setAttribute("data-mode", "bar");
-    button("quote").disabled = !next.composer;
+    panel.setAttribute("data-expanded", "false");
+    options.refresh();
+    renderPhrases(Boolean(next.composer || next.agentId));
+    button("quote").disabled = !next.composer && !next.agentId;
     button("reply").disabled = !next.composer && !next.agentId;
     button("side").disabled = !next.agentId;
     button("copy").innerHTML = svg(ICON.copy);
@@ -768,9 +830,34 @@ export function installSelectionBar(client: PluginClientContext): () => void {
     field.focus({ preventScroll: true });
   };
 
-  const quote = () => {
-    if (!snapshot?.composer) return;
-    if (appendToComposer(snapshot.composer, `${formatQuote(snapshot.source)}\n\n`)) hide();
+  /**
+   * Puts the quote, then `followUp`, into the chat's composer with the caret
+   * after it. The on-screen composer first; the plugin composer API when the
+   * DOM one is out of reach.
+   */
+  const quote = (followUp = "") => {
+    const current = snapshot;
+    if (!current) return;
+    const snippet = `${formatQuote(current.source)}\n\n${followUp}`;
+    if (current.composer && appendToComposer(current.composer, snippet)) {
+      hide();
+      return;
+    }
+    const [composer] = current.agentId ? client.composers({ agentId: current.agentId }) : [];
+    if (!composer) return;
+    const prompt = composer.prompt + joinParagraph(composer.prompt, snippet);
+    composer.setPrompt(prompt);
+    hide();
+    void composer.focus({ selection: { start: prompt.length, end: prompt.length } }).catch(() => {
+      // The quote is in the composer; focus is a convenience.
+    });
+  };
+
+  const toggleMore = () => {
+    if (mode !== "bar" || !snapshot || phrases.length === 0) return;
+    const open = panel.getAttribute("data-expanded") !== "true";
+    panel.setAttribute("data-expanded", String(open));
+    place(snapshot.first, "above");
   };
 
   const copy = () => {
@@ -843,8 +930,13 @@ export function installSelectionBar(client: PluginClientContext): () => void {
     });
   };
 
-  const actions: Record<string, () => void> = {
-    quote,
+  const actions: Record<string, (target: DomButton) => void> = {
+    quote: () => quote(),
+    more: toggleMore,
+    phrase: (target) => {
+      const phrase = phrases[Number(target.getAttribute("data-index"))];
+      if (phrase) quote(phrase.text);
+    },
     reply: () => openCard("reply"),
     side: () => openCard("side"),
     copy,
@@ -862,7 +954,7 @@ export function installSelectionBar(client: PluginClientContext): () => void {
   const onPanelClick: DomListener = (event) => {
     const target = elementOf(event.target)?.closest("button[data-action]") as DomButton | null;
     const action = target?.getAttribute("data-action");
-    if (action && !target!.disabled) actions[action]?.();
+    if (action && !target!.disabled) actions[action]?.(target!);
   };
   // On the panel, inside the shadow tree: a listener on the host would only ever
   // see the host as the target.
@@ -890,6 +982,28 @@ export function installSelectionBar(client: PluginClientContext): () => void {
     }
   };
   field.addEventListener("keydown", onFieldKeyDown);
+
+  /** Bar keys: only while the bar shows, nothing editable has focus, and no modifier is held. */
+  const onKeyDown: DomListener = (raw) => {
+    const event = raw as DomKeyboardEvent;
+    if (mode !== "bar" || !snapshot || event.isComposing) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (isEditable(document.activeElement)) return;
+    const key = event.key.toLowerCase();
+    let handled = true;
+    if (key === "escape") hide();
+    else if (key === "q" && !button("quote").disabled) quote();
+    else if (key === "r" && !button("reply").disabled) openCard("reply");
+    else if (key === "s" && !button("side").disabled) openCard("side");
+    else if (key === "c") copy();
+    else if (/^[1-9]$/.test(key) && phrases[Number(key) - 1] && !button("quote").disabled) {
+      quote(phrases[Number(key) - 1]!.text);
+    } else handled = false;
+    if (handled) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  };
 
   const sync = () => {
     pending = 0;
@@ -932,6 +1046,7 @@ export function installSelectionBar(client: PluginClientContext): () => void {
   };
 
   document.addEventListener("pointerdown", onPointerDown, true);
+  document.addEventListener("keydown", onKeyDown, true);
   document.addEventListener("pointerup", onPointerUp, true);
   document.addEventListener("keyup", onKeyUp, true);
   document.addEventListener("selectionchange", onSelectionChange);
@@ -942,6 +1057,7 @@ export function installSelectionBar(client: PluginClientContext): () => void {
     window.clearTimeout(pending);
     window.clearTimeout(flashTimer);
     document.removeEventListener("pointerdown", onPointerDown, true);
+    document.removeEventListener("keydown", onKeyDown, true);
     document.removeEventListener("pointerup", onPointerUp, true);
     document.removeEventListener("keyup", onKeyUp, true);
     document.removeEventListener("selectionchange", onSelectionChange);

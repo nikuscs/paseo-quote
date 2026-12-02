@@ -1,7 +1,7 @@
 {
   "id": "quote",
-  "description": "Quote selected chat text into the message box, reply to a passage, or ask about it in a side chat",
+  "description": "Quote selected chat text into the message box, reply to it, ask about it in a side chat, or add a follow-up phrase; a quote sheet on phones",
   "requirements": {
-    "paseo": ">=0.10.1"
+    "paseo": ">=0.17.5"
   }
 }

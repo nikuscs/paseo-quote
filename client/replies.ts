@@ -1,0 +1,85 @@
+import { splitBlocks, type QuoteBlock } from "./blocks";
+
+/** One assistant message, split into quotable blocks. */
+export interface ReplyMessage {
+  readonly key: string;
+  readonly blocks: readonly QuoteBlock[];
+}
+
+/**
+ * One agent turn: what the agent wrote in answer to one user message. `final` is its last
+ * assistant message, usually the answer; `steps` are the messages it wrote earlier in the turn,
+ * between tool calls.
+ */
+export interface Reply {
+  readonly key: string;
+  readonly timestamp: string;
+  /** The user message the turn answers, when it is on the page. */
+  readonly question?: string;
+  readonly final: ReplyMessage;
+  readonly steps: readonly ReplyMessage[];
+}
+
+/** The fields of a timeline entry this plugin reads. */
+export interface TimelineEntryLike {
+  readonly turnId?: string;
+  readonly timestamp: string;
+  readonly seqStart: number;
+  readonly item: { readonly type: string; readonly text?: string; readonly messageId?: string };
+}
+
+interface Turn {
+  key: string;
+  timestamp: string;
+  question?: string;
+  messages: { key: string; text: string }[];
+}
+
+/**
+ * Groups the assistant messages of a timeline page by turn, oldest first. A turn starts at each
+ * user message (entries carry no turn id in practice); messages before the first user message on
+ * the page form a turn of their own.
+ */
+export function collectReplies(entries: readonly TimelineEntryLike[]): Reply[] {
+  const turns: Turn[] = [];
+  let turn: Turn | null = null;
+  for (const entry of entries) {
+    const text = entry.item.text;
+    if (entry.item.type === "user_message") {
+      turn = {
+        key: `u-${entry.item.messageId ?? entry.seqStart}`,
+        timestamp: entry.timestamp,
+        question: text?.trim() || undefined,
+        messages: [],
+      };
+      turns.push(turn);
+      continue;
+    }
+    if (entry.item.type !== "assistant_message" || !text?.trim()) continue;
+    if (!turn) {
+      turn = { key: `a-${entry.item.messageId ?? entry.seqStart}`, timestamp: entry.timestamp, messages: [] };
+      turns.push(turn);
+    }
+    const messageKey = entry.item.messageId ?? `seq-${entry.seqStart}`;
+    const last = turn.messages[turn.messages.length - 1];
+    // A message can reach the page twice; keep one copy.
+    if (turn.messages.some((message) => message.key === messageKey) || last?.text === text) continue;
+    turn.messages.push({ key: messageKey, text });
+    turn.timestamp = entry.timestamp;
+  }
+  const replies: Reply[] = [];
+  for (const { key, timestamp, question, messages } of turns) {
+    const split = messages
+      .map((message) => ({ key: `${key}/${message.key}`, blocks: splitBlocks(message.text) }))
+      .filter((message) => message.blocks.length > 0);
+    const final = split.pop();
+    if (final) replies.push({ key, timestamp, question, final, steps: split });
+  }
+  return replies;
+}
+
+/** Merges an older page in front of the replies already loaded, keeping one reply per turn. */
+export function mergeOlder(older: readonly Reply[], loaded: readonly Reply[]): Reply[] {
+  const seen = new Set(loaded.map((reply) => reply.key));
+  return [...older.filter((reply) => !seen.has(reply.key)), ...loaded];
+}
