@@ -9,7 +9,7 @@ import {
   type NativeSyntheticEvent,
   type TextInputKeyPressEventData,
 } from "react-native";
-import { readTurns } from "./actions";
+import { watchTurns } from "./actions";
 import type { ChatTurn } from "./format";
 
 const MONO = Platform.select({
@@ -70,33 +70,12 @@ export function SideChatPanel({ theme, layout, agentId, navigation }: PluginAgen
   const [error, setError] = useState<string | null>(null);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
-  // History, then a refetch at most every 250 ms while the side agent streams.
+  // History, then a refetch after each stream event that can change a turn.
   // The projected timeline arrives with streamed chunks already merged.
-  useEffect(() => {
-    const handle = paseo.agents.ref(agentId);
-    let cancelled = false;
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    const load = () => {
-      timer = null;
-      readTurns(handle, 200).then(
-        (next) => {
-          if (!cancelled) setTurns(next);
-        },
-        (cause) => {
-          if (!cancelled) setError(message(cause));
-        },
-      );
-    };
-    load();
-    const unsubscribe = handle.timeline.subscribe(() => {
-      if (timer === null) timer = setTimeout(load, 250);
-    });
-    return () => {
-      cancelled = true;
-      if (timer !== null) clearTimeout(timer);
-      unsubscribe();
-    };
-  }, [paseo, agentId]);
+  useEffect(
+    () => watchTurns(paseo.agents.ref(agentId), 200, setTurns, (cause) => setError(message(cause))),
+    [paseo, agentId],
+  );
 
   const send = useCallback(async () => {
     const text = draft.trim();

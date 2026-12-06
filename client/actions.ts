@@ -106,3 +106,72 @@ export async function readTurns(agent: AgentHandle, limit: number): Promise<Chat
   }
   return turns;
 }
+
+type TimelineEvent = Parameters<AgentHandle["timeline"]["subscribe"]>[0] extends (event: infer Event) => void ? Event : never;
+
+/** Stream events that cannot change the user and assistant turns on screen. */
+const SILENT_STREAM_EVENTS = new Set([
+  "usage_updated",
+  "mode_changed",
+  "model_changed",
+  "thinking_option_changed",
+  "permission_requested",
+  "permission_resolved",
+]);
+
+function changesTurns({ event }: TimelineEvent): boolean {
+  if (event.type === "timeline") {
+    return event.item.type === "user_message" || event.item.type === "assistant_message";
+  }
+  return !SILENT_STREAM_EVENTS.has(event.type);
+}
+
+/** Pause between a stream event and the refetch it asks for. */
+const REFETCH_DELAY_MS = 250;
+
+/**
+ * Keeps `onTurns` current with the agent's conversation: the history now, then a refetch
+ * `REFETCH_DELAY_MS` after a stream event that can change the turns. One refetch runs at a
+ * time, so a slow answer is never overtaken by a newer one; events that arrive meanwhile ask
+ * for one more refetch when it lands. Returns the stop function.
+ */
+export function watchTurns(
+  agent: AgentHandle,
+  limit: number,
+  onTurns: (turns: ChatTurn[]) => void,
+  onError: (cause: unknown) => void,
+): () => void {
+  let stopped = false;
+  let loading = false;
+  let stale = false;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const load = () => {
+    timer = null;
+    loading = true;
+    stale = false;
+    readTurns(agent, limit)
+      .then(
+        (turns) => {
+          if (!stopped) onTurns(turns);
+        },
+        (cause: unknown) => {
+          if (!stopped) onError(cause);
+        },
+      )
+      .finally(() => {
+        loading = false;
+        if (stale && !stopped) timer = setTimeout(load, REFETCH_DELAY_MS);
+      });
+  };
+  load();
+  const unsubscribe = agent.timeline.subscribe((event) => {
+    if (!changesTurns(event)) return;
+    if (loading) stale = true;
+    else if (timer === null) timer = setTimeout(load, REFETCH_DELAY_MS);
+  });
+  return () => {
+    stopped = true;
+    if (timer !== null) clearTimeout(timer);
+    unsubscribe();
+  };
+}
