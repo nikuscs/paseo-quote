@@ -6,7 +6,7 @@ import {
   type PluginButtonContentProps,
 } from "@getpaseo/plugin/client";
 import { Loading, TextInput, useToast } from "@getpaseo/plugin/client/ui";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { quoteSettings, usableFollowUps } from "../shared/settings";
 import { displayText, joinBlocks, splitSentences, type QuoteBlock } from "./blocks";
@@ -282,9 +282,10 @@ function QuoteSheetBody({ theme, layout, agentId, close }: PluginButtonContentPr
       <BlockRow
         key={unit.key}
         theme={theme}
+        unitKey={unit.key}
         block={unit.block}
         selected={selected.has(unit.key)}
-        onPress={() => toggle(unit.key)}
+        onToggle={toggle}
       />
     ));
 
@@ -375,16 +376,18 @@ function QuoteSheetBody({ theme, layout, agentId, close }: PluginButtonContentPr
   );
 }
 
-function BlockRow({
+const BlockRow = memo(function BlockRow({
   theme,
+  unitKey,
   block,
   selected,
-  onPress,
+  onToggle,
 }: {
   theme: Theme;
+  unitKey: string;
   block: QuoteBlock;
   selected: boolean;
-  onPress(): void;
+  onToggle(key: string): void;
 }) {
   const colors = theme.colors;
   const mono = block.kind === "code" || block.kind === "table";
@@ -393,7 +396,7 @@ function BlockRow({
       accessibilityRole="checkbox"
       accessibilityState={{ checked: selected }}
       aria-checked={selected}
-      onPress={onPress}
+      onPress={() => onToggle(unitKey)}
       style={{
         flexDirection: "row",
         gap: 8,
@@ -437,7 +440,7 @@ function BlockRow({
       </Text>
     </Pressable>
   );
-}
+});
 
 function Segmented<Value extends string>({
   theme,
