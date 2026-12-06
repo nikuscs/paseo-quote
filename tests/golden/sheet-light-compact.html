@@ -1,0 +1,949 @@
+<!-- newest reply, paragraphs -->
+<rn-view data-style="{}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">Tap paragraphs to quote</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:4}">
+<rn-view accessibilityrole="radiogroup" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;overflow&quot;:&quot;hidden&quot;}">
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#2563eb&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Paragraphs</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Sentences</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flex&quot;:1}">
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Select all" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Select all</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Clear" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Clear</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;marginTop&quot;:4}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20,&quot;fontWeight&quot;:&quot;600&quot;}">Renaming</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">You can do this in three steps. First, rename it locally, e.g. with git branch -m. Then push the new name. Finally delete the old one.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">• Rename the branch</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☑ Push it
+  • nested old detail</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☐ Delete the old one</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">git branch -m old new
+git push origin -u new</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">| step | command |
+| --- | --- |
+| 1 | `git branch -m` |</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitystate="{&quot;expanded&quot;:false}" data-style="{&quot;paddingVertical&quot;:8}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">▸ Show 2 earlier messages from this turn</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">Tap paragraphs to quote</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:6,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Quote and add:</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Tell me more" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Tell me more</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+
+<!-- two rows picked -->
+<rn-view data-style="{}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">2 paragraphs selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:4}">
+<rn-view accessibilityrole="radiogroup" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;overflow&quot;:&quot;hidden&quot;}">
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#2563eb&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Paragraphs</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Sentences</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flex&quot;:1}">
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Select all" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Select all</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Clear" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Clear</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;marginTop&quot;:4}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20,&quot;fontWeight&quot;:&quot;600&quot;}">Renaming</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">You can do this in three steps. First, rename it locally, e.g. with git branch -m. Then push the new name. Finally delete the old one.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">• Rename the branch</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☑ Push it
+  • nested old detail</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☐ Delete the old one</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">git branch -m old new
+git push origin -u new</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">| step | command |
+| --- | --- |
+| 1 | `git branch -m` |</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitystate="{&quot;expanded&quot;:false}" data-style="{&quot;paddingVertical&quot;:8}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">▸ Show 2 earlier messages from this turn</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">2 paragraphs selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:6,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Quote and add:</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Tell me more" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Tell me more</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+
+<!-- sentences, picks carried over -->
+<rn-view data-style="{}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">3 sentences selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:4}">
+<rn-view accessibilityrole="radiogroup" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;overflow&quot;:&quot;hidden&quot;}">
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Paragraphs</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#2563eb&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Sentences</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flex&quot;:1}">
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Select all" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Select all</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Clear" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Clear</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;marginTop&quot;:4}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20,&quot;fontWeight&quot;:&quot;600&quot;}">Renaming</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">You can do this in three steps.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">First, rename it locally, e.g. with git branch -m.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Then push the new name.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Finally delete the old one.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">• Rename the branch</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☑ Push it</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">• nested old detail</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☐ Delete the old one</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">git branch -m old new
+git push origin -u new</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">| step | command |
+| --- | --- |
+| 1 | `git branch -m` |</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitystate="{&quot;expanded&quot;:false}" data-style="{&quot;paddingVertical&quot;:8}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">▸ Show 2 earlier messages from this turn</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">3 sentences selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:6,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Quote and add:</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Tell me more" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Tell me more</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+
+<!-- a sentence toggled -->
+<rn-view data-style="{}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">4 sentences selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:4}">
+<rn-view accessibilityrole="radiogroup" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;overflow&quot;:&quot;hidden&quot;}">
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Paragraphs</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#2563eb&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Sentences</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flex&quot;:1}">
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Select all" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Select all</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Clear" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Clear</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;marginTop&quot;:4}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20,&quot;fontWeight&quot;:&quot;600&quot;}">Renaming</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">You can do this in three steps.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">First, rename it locally, e.g. with git branch -m.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Then push the new name.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Finally delete the old one.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">• Rename the branch</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☑ Push it</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">• nested old detail</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☐ Delete the old one</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">git branch -m old new
+git push origin -u new</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">| step | command |
+| --- | --- |
+| 1 | `git branch -m` |</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitystate="{&quot;expanded&quot;:false}" data-style="{&quot;paddingVertical&quot;:8}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">▸ Show 2 earlier messages from this turn</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">4 sentences selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:6,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Quote and add:</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Tell me more" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Tell me more</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+
+<!-- steps open -->
+<rn-view data-style="{}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">4 sentences selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:4}">
+<rn-view accessibilityrole="radiogroup" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;overflow&quot;:&quot;hidden&quot;}">
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Paragraphs</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#2563eb&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Sentences</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flex&quot;:1}">
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Select all" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Select all</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Clear" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Clear</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;marginTop&quot;:4}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20,&quot;fontWeight&quot;:&quot;600&quot;}">Renaming</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">You can do this in three steps.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">First, rename it locally, e.g. with git branch -m.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Then push the new name.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Finally delete the old one.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">• Rename the branch</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☑ Push it</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">• nested old detail</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☐ Delete the old one</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">git branch -m old new
+git push origin -u new</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">| step | command |
+| --- | --- |
+| 1 | `git branch -m` |</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitystate="{&quot;expanded&quot;:true}" data-style="{&quot;paddingVertical&quot;:8}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">▾ Hide earlier messages from this turn</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;marginTop&quot;:4,&quot;paddingLeft&quot;:8,&quot;borderLeftWidth&quot;:2,&quot;borderLeftColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-view data-style="{}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Checking the remote.</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Looking at the docs first.</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">4 sentences selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:6,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Quote and add:</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Tell me more" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Tell me more</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+
+<!-- whole turn selected -->
+<rn-view data-style="{}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">13 sentences selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:4}">
+<rn-view accessibilityrole="radiogroup" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;overflow&quot;:&quot;hidden&quot;}">
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Paragraphs</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#2563eb&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Sentences</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flex&quot;:1}">
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Deselect all" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Deselect all</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Clear" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Clear</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;marginTop&quot;:4}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20,&quot;fontWeight&quot;:&quot;600&quot;}">Renaming</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">You can do this in three steps.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">First, rename it locally, e.g. with git branch -m.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Then push the new name.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Finally delete the old one.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">• Rename the branch</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☑ Push it</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">• nested old detail</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">☐ Delete the old one</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">git branch -m old new
+git push origin -u new</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;fontFamily&quot;:&quot;monospace&quot;}">| step | command |
+| --- | --- |
+| 1 | `git branch -m` |</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitystate="{&quot;expanded&quot;:true}" data-style="{&quot;paddingVertical&quot;:8}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">▾ Hide earlier messages from this turn</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;marginTop&quot;:4,&quot;paddingLeft&quot;:8,&quot;borderLeftWidth&quot;:2,&quot;borderLeftColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-view data-style="{}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Checking the remote.</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#2563eb&quot;,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:11,&quot;lineHeight&quot;:13}">✓</rn-text>
+</rn-view>
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Looking at the docs first.</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Latest reply · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: And the remote one? It is called origin.</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:0.45,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">13 sentences selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:6,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Quote and add:</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Tell me more" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Tell me more</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+
+<!-- one turn back -->
+<rn-view data-style="{}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">13 sentences selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:4}">
+<rn-view accessibilityrole="radiogroup" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;overflow&quot;:&quot;hidden&quot;}">
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Paragraphs</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="radio" accessibilitystate="{&quot;checked&quot;:true}" aria-checked="true" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;backgroundColor&quot;:&quot;#2563eb&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Sentences</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flex&quot;:1}">
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Select all" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Select all</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Clear" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Clear</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">1 turn back · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: How do I rename a branch?</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;marginTop&quot;:4}">
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Run git branch -m new-name.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">That renames it locally!</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="checkbox" accessibilitystate="{&quot;checked&quot;:false}" aria-checked="false" data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:8,&quot;paddingHorizontal&quot;:10,&quot;marginBottom&quot;:6,&quot;borderRadius&quot;:8,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">
+<rn-view data-style="{&quot;width&quot;:18,&quot;height&quot;:18,&quot;marginTop&quot;:1,&quot;borderRadius&quot;:9,&quot;borderWidth&quot;:1.5,&quot;borderColor&quot;:&quot;#71717a&quot;,&quot;backgroundColor&quot;:&quot;transparent&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;justifyContent&quot;:&quot;center&quot;}">
+</rn-view>
+<rn-text numberoflines="8" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:14,&quot;lineHeight&quot;:20}">Push it with the new name afterwards.</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitystate="{&quot;expanded&quot;:false}" data-style="{&quot;paddingVertical&quot;:8}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">▸ Show 1 earlier message from this turn</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-pressable accessibilityrole="button" accessibilitylabel="‹ Older" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">‹ Older</rn-text>
+</rn-pressable>
+<rn-view data-style="{&quot;flex&quot;:1,&quot;alignItems&quot;:&quot;center&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">1 turn back · 10:00</rn-text>
+<rn-text numberoflines="1" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12,&quot;maxWidth&quot;:&quot;100%&quot;}">You asked: How do I rename a branch?</rn-text>
+</rn-view>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Newer ›" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Newer ›</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">13 sentences selected</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Edit" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Edit</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:6,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Quote and add:</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Tell me more" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Tell me more</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+
+<!-- editing -->
+<rn-view data-style="{}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13}">Edit the quote</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Back" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Back</rn-text>
+</rn-pressable>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Insert quote" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;borderWidth&quot;:0,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Insert quote</rn-text>
+</rn-pressable>
+</rn-view>
+<host-text-input multiline="true" autofocus="true" textalignvertical="top" data-style="{&quot;minHeight&quot;:200,&quot;color&quot;:&quot;#18181b&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;borderWidth&quot;:1,&quot;borderRadius&quot;:8,&quot;padding&quot;:10,&quot;fontSize&quot;:14}" value="Checking the remote.
+
+Looking at [the docs](https://git.example/docs) first.
+
+# Renaming
+
+You can do this in three steps. First, rename it locally, e.g. with `git branch -m`. Then push the new name. Finally delete the old one.
+
+- **Rename** the branch
+
+- [x] Push it - nested ~~old~~ detail
+
+- [ ] Delete the old one
+
+```sh
+git branch -m old new
+git push origin -u new
+```
+
+| step | command |
+| --- | --- |
+| 1 | `git branch -m` |">
+</host-text-input>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:6,&quot;paddingVertical&quot;:6}">
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Quote and add:</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Tell me more" disabled="false" data-style="{&quot;paddingVertical&quot;:7,&quot;paddingHorizontal&quot;:12,&quot;borderRadius&quot;:8,&quot;alignSelf&quot;:&quot;flex-start&quot;,&quot;opacity&quot;:1,&quot;backgroundColor&quot;:&quot;#ececf0&quot;,&quot;borderWidth&quot;:1,&quot;borderColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;500&quot;}">Tell me more</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>

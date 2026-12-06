@@ -1,0 +1,142 @@
+<!-- loaded -->
+<rn-view data-style="{&quot;flex&quot;:1,&quot;backgroundColor&quot;:&quot;#ffffff&quot;}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingHorizontal&quot;:12,&quot;paddingVertical&quot;:10,&quot;borderBottomWidth&quot;:1,&quot;borderBottomColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text numberoflines="1" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;600&quot;}">Side chat</rn-text>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Open the side chat as a tab" data-style="{&quot;paddingHorizontal&quot;:8,&quot;paddingVertical&quot;:4,&quot;borderRadius&quot;:6}">
+<rn-text data-style="{&quot;color&quot;:&quot;#2563eb&quot;,&quot;fontSize&quot;:12,&quot;fontWeight&quot;:&quot;500&quot;}">Open as tab</rn-text>
+</rn-pressable>
+</rn-view>
+<host-scroll-view data-style="{&quot;flex&quot;:1}">
+<rn-view data-style="{&quot;alignSelf&quot;:&quot;flex-end&quot;,&quot;maxWidth&quot;:&quot;92%&quot;,&quot;padding&quot;:10,&quot;borderRadius&quot;:10,&quot;gap&quot;:6,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19,&quot;paddingLeft&quot;:9,&quot;borderLeftWidth&quot;:2,&quot;borderLeftColor&quot;:&quot;#e4e4e7&quot;}">The quoted line
+and a second one</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Why is this slow?</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;gap&quot;:8}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Because of the loop.</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontFamily&quot;:&quot;ui-monospace, SFMono-Regular, Menlo, Consolas, monospace&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;padding&quot;:8,&quot;borderRadius&quot;:6,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">for (const a of b) {
+  run(a);
+}</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Move it out.</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;alignSelf&quot;:&quot;flex-end&quot;,&quot;maxWidth&quot;:&quot;92%&quot;,&quot;padding&quot;:10,&quot;borderRadius&quot;:10,&quot;gap&quot;:6,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Thanks</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;gap&quot;:8}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Welcome</rn-text>
+</rn-view>
+</host-scroll-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;flex-end&quot;,&quot;gap&quot;:8,&quot;padding&quot;:12,&quot;borderTopWidth&quot;:1,&quot;borderTopColor&quot;:&quot;#e4e4e7&quot;}">
+<host-text-input placeholder="Ask a follow-up…" placeholdertextcolor="#71717a" multiline="true" editable="true" data-style="{&quot;flex&quot;:1,&quot;minHeight&quot;:38,&quot;maxHeight&quot;:160,&quot;paddingHorizontal&quot;:10,&quot;paddingVertical&quot;:8,&quot;borderWidth&quot;:1,&quot;borderRadius&quot;:8,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13}" value="">
+</host-text-input>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Send to the side chat" accessibilitystate="{&quot;disabled&quot;:true}" disabled="true" data-style="{&quot;paddingHorizontal&quot;:12,&quot;paddingVertical&quot;:9,&quot;borderRadius&quot;:8,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;opacity&quot;:0.45}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;600&quot;}">Send</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+
+<!-- running, no tab link -->
+<rn-view data-style="{&quot;flex&quot;:1,&quot;backgroundColor&quot;:&quot;#ffffff&quot;}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingHorizontal&quot;:12,&quot;paddingVertical&quot;:10,&quot;borderBottomWidth&quot;:1,&quot;borderBottomColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text numberoflines="1" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;600&quot;}">Why is this slow?</rn-text>
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Thinking…</rn-text>
+</rn-view>
+<host-scroll-view data-style="{&quot;flex&quot;:1}">
+<rn-view data-style="{&quot;alignSelf&quot;:&quot;flex-end&quot;,&quot;maxWidth&quot;:&quot;92%&quot;,&quot;padding&quot;:10,&quot;borderRadius&quot;:10,&quot;gap&quot;:6,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19,&quot;paddingLeft&quot;:9,&quot;borderLeftWidth&quot;:2,&quot;borderLeftColor&quot;:&quot;#e4e4e7&quot;}">The quoted line
+and a second one</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Why is this slow?</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;gap&quot;:8}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Because of the loop.</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontFamily&quot;:&quot;ui-monospace, SFMono-Regular, Menlo, Consolas, monospace&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;padding&quot;:8,&quot;borderRadius&quot;:6,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">for (const a of b) {
+  run(a);
+}</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Move it out.</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;alignSelf&quot;:&quot;flex-end&quot;,&quot;maxWidth&quot;:&quot;92%&quot;,&quot;padding&quot;:10,&quot;borderRadius&quot;:10,&quot;gap&quot;:6,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Thanks</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;gap&quot;:8}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Welcome</rn-text>
+</rn-view>
+</host-scroll-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;flex-end&quot;,&quot;gap&quot;:8,&quot;padding&quot;:12,&quot;borderTopWidth&quot;:1,&quot;borderTopColor&quot;:&quot;#e4e4e7&quot;}">
+<host-text-input placeholder="Ask a follow-up…" placeholdertextcolor="#71717a" multiline="true" editable="true" data-style="{&quot;flex&quot;:1,&quot;minHeight&quot;:38,&quot;maxHeight&quot;:160,&quot;paddingHorizontal&quot;:10,&quot;paddingVertical&quot;:8,&quot;borderWidth&quot;:1,&quot;borderRadius&quot;:8,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13}" value="">
+</host-text-input>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Send to the side chat" accessibilitystate="{&quot;disabled&quot;:true}" disabled="true" data-style="{&quot;paddingHorizontal&quot;:12,&quot;paddingVertical&quot;:9,&quot;borderRadius&quot;:8,&quot;backgroundColor&quot;:&quot;#2563eb&quot;,&quot;opacity&quot;:0.45}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;600&quot;}">Send</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+
+<!-- draft typed -->
+<rn-view data-style="{&quot;flex&quot;:1,&quot;backgroundColor&quot;:&quot;#ffffff&quot;}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingHorizontal&quot;:12,&quot;paddingVertical&quot;:10,&quot;borderBottomWidth&quot;:1,&quot;borderBottomColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text numberoflines="1" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;600&quot;}">Why is this slow?</rn-text>
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Thinking…</rn-text>
+</rn-view>
+<host-scroll-view data-style="{&quot;flex&quot;:1}">
+<rn-view data-style="{&quot;alignSelf&quot;:&quot;flex-end&quot;,&quot;maxWidth&quot;:&quot;92%&quot;,&quot;padding&quot;:10,&quot;borderRadius&quot;:10,&quot;gap&quot;:6,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19,&quot;paddingLeft&quot;:9,&quot;borderLeftWidth&quot;:2,&quot;borderLeftColor&quot;:&quot;#e4e4e7&quot;}">The quoted line
+and a second one</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Why is this slow?</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;gap&quot;:8}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Because of the loop.</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontFamily&quot;:&quot;ui-monospace, SFMono-Regular, Menlo, Consolas, monospace&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;padding&quot;:8,&quot;borderRadius&quot;:6,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">for (const a of b) {
+  run(a);
+}</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Move it out.</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;alignSelf&quot;:&quot;flex-end&quot;,&quot;maxWidth&quot;:&quot;92%&quot;,&quot;padding&quot;:10,&quot;borderRadius&quot;:10,&quot;gap&quot;:6,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Thanks</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;gap&quot;:8}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Welcome</rn-text>
+</rn-view>
+</host-scroll-view>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;flex-end&quot;,&quot;gap&quot;:8,&quot;padding&quot;:12,&quot;borderTopWidth&quot;:1,&quot;borderTopColor&quot;:&quot;#e4e4e7&quot;}">
+<host-text-input placeholder="Ask a follow-up…" placeholdertextcolor="#71717a" multiline="true" editable="true" data-style="{&quot;flex&quot;:1,&quot;minHeight&quot;:38,&quot;maxHeight&quot;:160,&quot;paddingHorizontal&quot;:10,&quot;paddingVertical&quot;:8,&quot;borderWidth&quot;:1,&quot;borderRadius&quot;:8,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13}" value="Is it the second loop?">
+</host-text-input>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Send to the side chat" accessibilitystate="{&quot;disabled&quot;:false}" disabled="false" data-style="{&quot;paddingHorizontal&quot;:12,&quot;paddingVertical&quot;:9,&quot;borderRadius&quot;:8,&quot;backgroundColor&quot;:&quot;#2563eb&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;600&quot;}">Send</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>
+
+<!-- send failed -->
+<rn-view data-style="{&quot;flex&quot;:1,&quot;backgroundColor&quot;:&quot;#ffffff&quot;}">
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;center&quot;,&quot;gap&quot;:8,&quot;paddingHorizontal&quot;:12,&quot;paddingVertical&quot;:10,&quot;borderBottomWidth&quot;:1,&quot;borderBottomColor&quot;:&quot;#e4e4e7&quot;}">
+<rn-text numberoflines="1" data-style="{&quot;flex&quot;:1,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;600&quot;}">Why is this slow?</rn-text>
+<rn-text data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:12}">Thinking…</rn-text>
+</rn-view>
+<host-scroll-view data-style="{&quot;flex&quot;:1}">
+<rn-view data-style="{&quot;alignSelf&quot;:&quot;flex-end&quot;,&quot;maxWidth&quot;:&quot;92%&quot;,&quot;padding&quot;:10,&quot;borderRadius&quot;:10,&quot;gap&quot;:6,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#71717a&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19,&quot;paddingLeft&quot;:9,&quot;borderLeftWidth&quot;:2,&quot;borderLeftColor&quot;:&quot;#e4e4e7&quot;}">The quoted line
+and a second one</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Why is this slow?</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;gap&quot;:8}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Because of the loop.</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontFamily&quot;:&quot;ui-monospace, SFMono-Regular, Menlo, Consolas, monospace&quot;,&quot;fontSize&quot;:12,&quot;lineHeight&quot;:17,&quot;padding&quot;:8,&quot;borderRadius&quot;:6,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;}">for (const a of b) {
+  run(a);
+}</rn-text>
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Move it out.</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;alignSelf&quot;:&quot;flex-end&quot;,&quot;maxWidth&quot;:&quot;92%&quot;,&quot;padding&quot;:10,&quot;borderRadius&quot;:10,&quot;gap&quot;:6,&quot;backgroundColor&quot;:&quot;#ececf0&quot;}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Thanks</rn-text>
+</rn-view>
+<rn-view data-style="{&quot;gap&quot;:8}">
+<rn-text selectable="true" data-style="{&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13,&quot;lineHeight&quot;:19}">Welcome</rn-text>
+</rn-view>
+</host-scroll-view>
+<rn-text data-style="{&quot;color&quot;:&quot;#f12e2f&quot;,&quot;fontSize&quot;:12,&quot;paddingHorizontal&quot;:12}">offline</rn-text>
+<rn-view data-style="{&quot;flexDirection&quot;:&quot;row&quot;,&quot;alignItems&quot;:&quot;flex-end&quot;,&quot;gap&quot;:8,&quot;padding&quot;:12,&quot;borderTopWidth&quot;:1,&quot;borderTopColor&quot;:&quot;#e4e4e7&quot;}">
+<host-text-input placeholder="Ask a follow-up…" placeholdertextcolor="#71717a" multiline="true" editable="true" data-style="{&quot;flex&quot;:1,&quot;minHeight&quot;:38,&quot;maxHeight&quot;:160,&quot;paddingHorizontal&quot;:10,&quot;paddingVertical&quot;:8,&quot;borderWidth&quot;:1,&quot;borderRadius&quot;:8,&quot;borderColor&quot;:&quot;#e4e4e7&quot;,&quot;backgroundColor&quot;:&quot;#f6f6f8&quot;,&quot;color&quot;:&quot;#18181b&quot;,&quot;fontSize&quot;:13}" value="Is it the second loop?">
+</host-text-input>
+<rn-pressable accessibilityrole="button" accessibilitylabel="Send to the side chat" accessibilitystate="{&quot;disabled&quot;:false}" disabled="false" data-style="{&quot;paddingHorizontal&quot;:12,&quot;paddingVertical&quot;:9,&quot;borderRadius&quot;:8,&quot;backgroundColor&quot;:&quot;#2563eb&quot;}">
+<rn-text data-style="{&quot;fontSize&quot;:13,&quot;fontWeight&quot;:&quot;600&quot;}">Send</rn-text>
+</rn-pressable>
+</rn-view>
+</rn-view>

@@ -19,5 +19,9 @@
   "include": [
     "**/*.ts",
     "**/*.tsx"
+  ],
+  "exclude": [
+    "tests",
+    "node_modules"
   ]
 }

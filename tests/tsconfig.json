@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023", "DOM", "DOM.Iterable"] },
+  "include": ["./**/*.ts", "./**/*.tsx", "../client/**/*.ts", "../client/**/*.tsx", "../shared/**/*.ts"],
+  "exclude": ["../client/web.ts", "../node_modules"]
+}
