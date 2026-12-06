@@ -9,6 +9,7 @@
     "shared/"
   ],
   "scripts": {
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
@@ -18,6 +19,7 @@
     "react": "19.1.0",
     "react-native": "0.81.5",
     "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
     "zod": "^4.4.3"
   },
   "description": "Quote selected chat text into the Paseo message box, reply to a passage, or ask about it in a side chat",
