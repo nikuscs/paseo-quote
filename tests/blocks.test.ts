@@ -31,4 +31,30 @@ describe("displayText", () => {
     expect(displayText({ kind: "list", text: "- [x] done\n- plain" })).toBe("☑ done\n• plain");
     expect(displayText({ kind: "code", text: "```ts\nlet a;\n```" })).toBe("let a;");
   });
+
+  it.each<[string, string]>([
+    ["src/**/*.ts and **/*.js", "src/**/*.ts and **/*.js"],
+    ["__init__ and __main__", "init and main"],
+    ["a ** b ** c", "a ** b ** c"],
+    ["**bold** and __bold__ ~~gone~~", "bold and bold gone"],
+    ["**a **b** c**", "a **b c**"],
+    ["** not closed", "** not closed"],
+    ["~~a ~~b~~ c~~", "a ~~b c~~"],
+    ["***x***", "x"],
+    ["**a\rb** **c**", "**a\rb** c"],
+    ["__a__b__", "ab__"],
+    ["**a** **", "a **"],
+    ["x**y**z", "xyz"],
+    ["**~~a~~**", "a"],
+  ])("strips emphasis marks the way it always did: %j", (text, shown) => {
+    expect(displayText({ kind: "text", text })).toBe(shown);
+  });
+
+  it("reads a long line of markers that never close in one pass", () => {
+    for (const marker of ["**", "__", "~~"]) {
+      const started = performance.now();
+      displayText({ kind: "text", text: `${marker}a `.repeat(16_000) + "end" });
+      expect(performance.now() - started).toBeLessThan(200);
+    }
+  });
 });

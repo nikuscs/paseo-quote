@@ -190,17 +190,54 @@ export function displayText(block: QuoteBlock): string {
   if (block.kind === "code") return block.text.replace(/^\s*(`{3,}|~{3,})[^\n]*\n?/, "").replace(/\n?\s*(`{3,}|~{3,})\s*$/, "");
   return block.text
     .split("\n")
-    .map((line) =>
-      line
+    .map((line) => {
+      const linked = line
         .replace(/^(\s*)#{1,6}\s+/, "$1")
         .replace(/^(\s*)[-*+]\s+(\[[ xX]\]\s+)?/, (_, indent: string, box?: string) =>
           `${indent}${box ? (/x/i.test(box) ? "☑ " : "☐ ") : "• "}`,
         )
-        .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-        .replace(/(\*\*|__)(?=\S)(.+?)(?<=\S)\1/g, "$2")
-        .replace(/(^|[^*\w])\*(?=\S)([^*]+?)(?<=\S)\*(?!\*)/g, "$1$2")
-        .replace(/~~(?=\S)(.+?)(?<=\S)~~/g, "$1")
-        .replace(/`([^`]+)`/g, "$1"),
-    )
+        .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1");
+      return unwrap(unwrap(linked, ["**", "__"]).replace(/(^|[^*\w])\*(?=\S)([^*]+?)(?<=\S)\*(?!\*)/g, "$1$2"), ["~~"])
+        .replace(/`([^`]+)`/g, "$1");
+    })
     .join("\n");
+}
+
+const NON_SPACE = /\S/;
+const LINE_BREAK = /[\n\r\u2028\u2029]/;
+
+/**
+ * Removes the pairs of one of `markers` (the same marker on both sides) that wrap text starting and
+ * ending on a non-space, keeping the text: the work of `/(\*\*|__)(?=\S)(.+?)(?<=\S)\1/g`, which re-scans
+ * the rest of the line for every opener that never closes. A marker that found no closer up to some
+ * point cannot find one for any later opener before that point, so each marker scans a line once.
+ */
+function unwrap(line: string, markers: readonly string[]): string {
+  const blocked = new Map<string, number>();
+  let out = "";
+  let at = 0;
+  let from = 0;
+  for (;;) {
+    let marker = "";
+    let open = -1;
+    for (const candidate of markers) {
+      const found = line.indexOf(candidate, at);
+      if (found >= 0 && (open < 0 || found < open)) [marker, open] = [candidate, found];
+    }
+    if (open < 0) return out + line.slice(from);
+    at = open + 1;
+    const start = open + marker.length;
+    if (!NON_SPACE.test(line.charAt(start)) || open < (blocked.get(marker) ?? 0)) continue;
+    let close = start + 1;
+    while (close <= line.length && !LINE_BREAK.test(line.charAt(close - 1))) {
+      if (NON_SPACE.test(line.charAt(close - 1)) && line.startsWith(marker, close)) break;
+      close += 1;
+    }
+    if (close > line.length || LINE_BREAK.test(line.charAt(close - 1))) {
+      blocked.set(marker, close);
+      continue;
+    }
+    out += line.slice(from, open) + line.slice(start, close);
+    at = from = close + marker.length;
+  }
 }
