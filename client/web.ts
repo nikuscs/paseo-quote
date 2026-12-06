@@ -278,21 +278,26 @@ function readSnapshot(ignore: DomElement): Snapshot | null {
   const transcript = start.closest(CHAT_SCROLL);
   if (!transcript || end.closest(CHAT_SCROLL) !== transcript) return null;
 
-  const rects = range.getClientRects();
-  const bounds = range.getBoundingClientRect();
-  const first = rects.length > 0 ? rects[0]! : bounds;
-  const last = rects.length > 0 ? rects[rects.length - 1]! : bounds;
-  if (first.width === 0 && first.height === 0) return null;
+  const ends = rangeEnds(range);
+  if (!ends) return null;
 
   return {
     source: readSource(selection, range, start),
     preview,
-    first,
-    last,
+    ...ends,
     anchor: start,
     composer: usableComposer(nearestUnique(transcript, COMPOSER)),
     agentId: agentIdOf(nearestUnique(transcript, ACTIVE_AGENT_TAB)),
   };
+}
+
+/** The rects of a range's first and last line, or null when it takes no room on screen. */
+function rangeEnds(range: DomRange): { first: DomRect; last: DomRect } | null {
+  const rects = range.getClientRects();
+  const bounds = range.getBoundingClientRect();
+  const first = rects.length > 0 ? rects[0]! : bounds;
+  const last = rects.length > 0 ? rects[rects.length - 1]! : bounds;
+  return first.width === 0 && first.height === 0 ? null : { first, last };
 }
 
 /**
@@ -709,6 +714,7 @@ export function installSelectionBar(client: PluginClientContext, options: Select
   let snapshot: Snapshot | null = null;
   let busy = false;
   let pending = 0;
+  let moving = 0;
   let flashTimer = 0;
   let phrases: readonly FollowUp[] = [];
 
@@ -1020,6 +1026,20 @@ export function installSelectionBar(client: PluginClientContext, options: Select
     if (pending === 0) pending = window.setTimeout(sync, 0);
   };
 
+  /** The page moved under the selection: follow it without reading the selection again. */
+  const follow = () => {
+    moving = 0;
+    const selection = window.getSelection();
+    const ends = selection?.rangeCount === 1 ? rangeEnds(selection.getRangeAt(0)) : null;
+    if (mode !== "bar" || !snapshot) return;
+    if (!ends) {
+      hide();
+      return;
+    }
+    snapshot = { ...snapshot, ...ends };
+    place(snapshot.first, "above");
+  };
+
   const inside = (event: DomEvent) => event.target !== null && host.contains(event.target);
 
   const onPointerDown: DomListener = (event) => {
@@ -1041,8 +1061,12 @@ export function installSelectionBar(client: PluginClientContext, options: Select
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed) hide();
   };
-  const onViewportChange: DomListener = () => {
-    if (mode === "bar") schedule();
+  const onViewportChange: DomListener = (event) => {
+    if (mode !== "bar" || !snapshot) return;
+    // A scroll only moves the selection when the scrolled element holds it.
+    const scrolled = event.type === "scroll" ? (event.target as DomElement | null) : null;
+    if (scrolled?.nodeType === ELEMENT_NODE && !scrolled.contains(snapshot.anchor)) return;
+    if (moving === 0) moving = window.setTimeout(follow, 0);
   };
 
   document.addEventListener("pointerdown", onPointerDown, true);
@@ -1055,6 +1079,7 @@ export function installSelectionBar(client: PluginClientContext, options: Select
 
   return () => {
     window.clearTimeout(pending);
+    window.clearTimeout(moving);
     window.clearTimeout(flashTimer);
     document.removeEventListener("pointerdown", onPointerDown, true);
     document.removeEventListener("keydown", onKeyDown, true);
