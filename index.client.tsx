@@ -2,7 +2,7 @@ import { settingsRpc } from "@getpaseo/plugin";
 import type { PluginButtonRegistration, PluginClientContext } from "@getpaseo/plugin/client";
 import { Platform } from "react-native";
 import { defaultFollowUps, messages } from "./client/i18n";
-import { QuoteSheet } from "./client/quote-sheet";
+import { createQuoteModalPillController, registerDeclarativeMobilePill } from "./client/mobile-pill";
 import { FollowUpSettings } from "./client/settings-screen";
 import { SideChatPanel } from "./client/side-chat-panel";
 import { installSelectionBar } from "./client/web";
@@ -71,13 +71,23 @@ function contributeSelectionBar(client: PluginClientContext) {
 }
 
 function contributePills(client: PluginClientContext) {
+  // Prefer declarative composer pills so the mobile pill renders only its label with no icons.
+  const removeDeclarative = registerDeclarativeMobilePill(client);
+  if (removeDeclarative) return removeDeclarative;
+
   // One pill per agent, keyed by agent id, remembering the workspace it was registered in.
-  const pills = new Map<string, { workspaceId: string; pill: PluginButtonRegistration }>();
+  const pills = new Map<
+    string,
+    { workspaceId: string; pill: PluginButtonRegistration; dispose(): void }
+  >();
   const lifetime = new AbortController();
   let stopped = false;
 
   const remove = (agentId: string) => {
-    pills.get(agentId)?.pill.remove();
+    const existing = pills.get(agentId);
+    if (!existing) return;
+    existing.dispose();
+    existing.pill.remove();
     pills.delete(agentId);
   };
 
@@ -90,18 +100,19 @@ function contributePills(client: PluginClientContext) {
     // Agent updates arrive on every status change. Re-registering would close an open sheet.
     if (pills.get(agent.id)?.workspaceId === agent.workspaceId) return;
     remove(agent.id);
+    const modal = createQuoteModalPillController();
     const pill = client.addComposerPill({
       id: "quote",
       workspaceId: agent.workspaceId,
       agentId: agent.id,
       button: {
         title: messages.message("pill.title"),
-        icon: "TextQuote",
+        icon: modal.Icon,
         label: messages.message("pill.label"),
-        behavior: { kind: "popover", Content: QuoteSheet },
+        behavior: { kind: "action", onPress: modal.open },
       },
     });
-    pills.set(agent.id, { workspaceId: agent.workspaceId, pill });
+    pills.set(agent.id, { workspaceId: agent.workspaceId, pill, dispose: modal.dispose });
   };
 
   void client.paseo.agents
