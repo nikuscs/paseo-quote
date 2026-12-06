@@ -245,7 +245,8 @@ function modKey(): string {
 // Reading a selection
 
 interface Snapshot {
-  source: QuoteSource;
+  /** The selection as Markdown, read on first use: the host's copy handler is not free. */
+  source(): QuoteSource;
   /** Rendered text, for the preview. */
   preview: string;
   first: DomRect;
@@ -281,8 +282,9 @@ function readSnapshot(ignore: DomElement): Snapshot | null {
   const ends = rangeEnds(range);
   if (!ends) return null;
 
+  let source: QuoteSource | undefined;
   return {
-    source: readSource(selection, range, start),
+    source: () => (source ??= readSource(selection, range, start)),
     preview,
     ...ends,
     anchor: start,
@@ -810,6 +812,8 @@ export function installSelectionBar(client: PluginClientContext, options: Select
 
   const openCard = (kind: "reply" | "side") => {
     if (!snapshot) return;
+    // The field takes focus below and the page selection goes with it.
+    snapshot.source();
     mode = kind;
     panel.setAttribute("data-mode", "card");
     quotePreview.textContent = snapshot.preview;
@@ -844,7 +848,7 @@ export function installSelectionBar(client: PluginClientContext, options: Select
   const quote = (followUp = "") => {
     const current = snapshot;
     if (!current) return;
-    const snippet = `${formatQuote(current.source)}\n\n${followUp}`;
+    const snippet = `${formatQuote(current.source())}\n\n${followUp}`;
     if (current.composer && appendToComposer(current.composer, snippet)) {
       hide();
       return;
@@ -869,7 +873,7 @@ export function installSelectionBar(client: PluginClientContext, options: Select
   const copy = () => {
     if (!snapshot) return;
     const target = button("copy");
-    void copyText(snapshot.source.text.trim()).then(() => {
+    void copyText(snapshot.source().text.trim()).then(() => {
       target.innerHTML = svg(ICON.check);
       window.clearTimeout(flashTimer);
       flashTimer = window.setTimeout(hide, 700);
@@ -878,7 +882,7 @@ export function installSelectionBar(client: PluginClientContext, options: Select
 
   const addReply = () => {
     if (!snapshot?.composer || busy) return;
-    if (appendToComposer(snapshot.composer, formatReply(snapshot.source, field.value))) {
+    if (appendToComposer(snapshot.composer, formatReply(snapshot.source(), field.value))) {
       hide();
     } else {
       setError("The message box is not available.");
@@ -910,7 +914,7 @@ export function installSelectionBar(client: PluginClientContext, options: Select
     const current = snapshot;
     if (!current?.agentId || !field.value.trim()) return;
     const agentId = current.agentId;
-    const text = formatReply(current.source, field.value);
+    const text = formatReply(current.source(), field.value);
     void run(async () => {
       const outcome = await sendReply(client.paseo, agentId, text, readSendBehavior());
       return outcome === "queued" ? "Queued — sends when the current turn ends" : undefined;
@@ -925,7 +929,7 @@ export function installSelectionBar(client: PluginClientContext, options: Select
     void run(async () => {
       const side = await startSideChat(client.paseo, {
         agentId,
-        quote: formatQuote(current.source),
+        quote: formatQuote(current.source()),
         question,
       });
       client.openPanel("side-chat", {
