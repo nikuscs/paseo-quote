@@ -8,6 +8,7 @@ import { Modal, ScrollView } from "@getpaseo/plugin/client/ui";
 import { useCallback, useEffect, useState, type ComponentType } from "react";
 import { Pressable, Text } from "react-native";
 import { messages } from "./i18n";
+import { fontPx, fontScale } from "./type";
 import { QuoteSheet } from "./quote-sheet";
 
 interface ComposerPillPopoverProps extends PluginHostProps {
@@ -48,6 +49,7 @@ export function registerDeclarativeMobilePill(client: PluginClientContext): (() 
 function QuoteMobilePill({ theme, workspaceId, agentId, openPopover }: ComposerPillItemProps) {
   const { t } = useTranslation(messages);
   const label = t("pill.label");
+  const scale = fontScale(theme);
   const title = t("pill.title");
 
   const open = useCallback(() => {
@@ -78,7 +80,7 @@ function QuoteMobilePill({ theme, workspaceId, agentId, openPopover }: ComposerP
         minHeight: 32,
         paddingHorizontal: 12,
         paddingVertical: 4,
-        borderRadius: 16,
+        borderRadius: 9999,
         borderWidth: 1,
         borderColor: theme.colors.border,
         backgroundColor: pressed ? theme.colors.surface2 : theme.colors.surface1,
@@ -89,7 +91,7 @@ function QuoteMobilePill({ theme, workspaceId, agentId, openPopover }: ComposerP
     >
       <Text
         numberOfLines={1}
-        style={{ fontSize: 13, color: theme.colors.foregroundMuted, flexShrink: 1 }}
+        style={{ fontSize: fontPx(scale, 13), color: theme.colors.foregroundMuted, flexShrink: 1 }}
       >
         {label}
       </Text>

@@ -236,6 +236,25 @@ function readSendBehavior(): SendBehavior {
   return "steer";
 }
 
+/**
+ * Settings → Appearance → Interface size against the web default (14), so the bar's text follows it.
+ * The bar is installed outside any surface, so it has no `theme.fontSize` to read.
+ */
+function readInterfaceScale(): number {
+  for (const key of APP_SETTINGS_KEYS) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) continue;
+      const size = (JSON.parse(raw) as { uiBaseFontSize?: unknown }).uiBaseFontSize;
+      // Paseo clamps the stored size to its 10–21 range (`MIN/MAX_UI_BASE_FONT_SIZE`); so does the bar.
+      return typeof size === "number" && Number.isFinite(size) ? Math.min(Math.max(size, 10), 21) / 14 : 1;
+    } catch {
+      // Unreadable settings keep the default size.
+    }
+  }
+  return 1;
+}
+
 /** Only called on the web, where `navigator` exists. */
 function modKey(): string {
   return /Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘" : "Ctrl";
@@ -504,6 +523,12 @@ function applyPalette(host: DomElement, anchor: DomElement): void {
     ["--pq-font", style.fontFamily || "system-ui, sans-serif"],
   ];
   for (const [name, value] of tokens) host.style.setProperty(name, value);
+  syncScale(host);
+}
+
+/** Writes the current interface size to the bar; also called while it stays open, so a change reaches it. */
+function syncScale(host: DomElement): void {
+  host.style.setProperty("--pq-scale", String(readInterfaceScale()));
 }
 
 // ---------------------------------------------------------------------------
@@ -528,8 +553,8 @@ const STYLE = `
 * { box-sizing: border-box; }
 .panel {
   font-family: var(--pq-font);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13px * var(--pq-scale, 1));
+  line-height: calc(18px * var(--pq-scale, 1));
   color: var(--pq-fg);
   background: var(--pq-bg);
   border: 1px solid var(--pq-border);
@@ -538,7 +563,9 @@ const STYLE = `
   user-select: none;
   -webkit-user-select: none;
 }
-.bar { display: flex; align-items: center; gap: 2px; padding: 2px; }
+.bar { display: flex; align-items: center; gap: 4px; padding: 2px; }
+/* Paseo's pointer toolbar: 28px controls, square icon-only buttons with a 16px glyph. Never scaled. */
+.bar button { min-height: 28px; }
 .card { display: none; flex-direction: column; gap: 8px; padding: 10px; width: min(440px, calc(100vw - 16px)); }
 .panel[data-mode="card"] .bar { display: none; }
 .panel[data-mode="card"] .card { display: flex; }
@@ -562,17 +589,18 @@ button {
 button:hover:not(:disabled) { background: var(--pq-hover); }
 button:disabled { opacity: 0.4; cursor: default; }
 button[hidden] { display: none; }
-.icon-only { padding: 3px 6px; }
+.icon-only { justify-content: center; width: 28px; padding: 0; }
+.icon-only svg { width: 16px; height: 16px; }
 .more svg { transition: transform 120ms ease; }
 .panel[data-expanded="true"] .more svg { transform: rotate(180deg); }
 .menu { display: none; flex-direction: column; gap: 1px; padding: 2px; border-top: 1px solid var(--pq-border); }
 .panel[data-mode="bar"][data-expanded="true"] .menu { display: flex; }
 .menu button { justify-content: flex-start; max-width: 260px; }
 .menu .label { overflow: hidden; text-overflow: ellipsis; }
-.key { flex: 0 0 auto; min-width: 14px; color: var(--pq-faint); font-size: 11px; font-weight: 500; text-align: center; }
+.key { flex: 0 0 auto; min-width: 14px; color: var(--pq-faint); font-size: calc(11px * var(--pq-scale, 1)); font-weight: 500; text-align: center; }
 .divider { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--pq-border); }
 .quote {
-  max-height: 54px;
+  max-height: calc(54px * var(--pq-scale, 1));
   overflow: hidden;
   padding-left: 9px;
   border-left: 2px solid var(--pq-border);
@@ -584,8 +612,8 @@ button[hidden] { display: none; }
   -webkit-box-orient: vertical;
 }
 .footer { display: flex; align-items: center; gap: 6px; }
-.hint { flex: 1 1 auto; min-width: 0; color: var(--pq-faint); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.error { flex: 1 1 auto; min-width: 0; color: var(--pq-danger); font-size: 12px; overflow-wrap: anywhere; }
+.hint { flex: 1 1 auto; min-width: 0; color: var(--pq-faint); font-size: calc(11.5px * var(--pq-scale, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.error { flex: 1 1 auto; min-width: 0; color: var(--pq-danger); font-size: calc(12px * var(--pq-scale, 1)); overflow-wrap: anywhere; }
 .error:empty { display: none; }
 .error:not(:empty) + .hint { display: none; }
 .primary { background: var(--pq-fg); color: var(--pq-primary-fg); }
@@ -697,8 +725,8 @@ export function installSelectionBar(client: PluginClientContext, options: Select
     ["background", "var(--pq-field)"],
     ["color", "var(--pq-fg)"],
     ["font-family", "var(--pq-font)"],
-    ["font-size", "13px"],
-    ["line-height", "19px"],
+    ["font-size", "calc(13px * var(--pq-scale, 1))"],
+    ["line-height", "calc(19px * var(--pq-scale, 1))"],
     ["white-space", "pre-wrap"],
     ["overflow-wrap", "anywhere"],
     ["overflow-y", "auto"],
@@ -815,6 +843,7 @@ export function installSelectionBar(client: PluginClientContext, options: Select
     // The field takes focus below and the page selection goes with it.
     snapshot.source();
     mode = kind;
+    syncScale(host);
     panel.setAttribute("data-mode", "card");
     quotePreview.textContent = snapshot.preview;
     setError("");
@@ -1080,6 +1109,12 @@ export function installSelectionBar(client: PluginClientContext, options: Select
   document.addEventListener("selectionchange", onSelectionChange);
   window.addEventListener("scroll", onViewportChange, true);
   window.addEventListener("resize", onViewportChange);
+  // An unsent card stays open while you go change Interface size: pick it up on return, or from another tab.
+  const onScaleMaybeChanged = () => {
+    if (mode !== "hidden") syncScale(host);
+  };
+  field.addEventListener("focus", onScaleMaybeChanged);
+  window.addEventListener("storage", onScaleMaybeChanged);
 
   return () => {
     window.clearTimeout(pending);
@@ -1092,6 +1127,8 @@ export function installSelectionBar(client: PluginClientContext, options: Select
     document.removeEventListener("selectionchange", onSelectionChange);
     window.removeEventListener("scroll", onViewportChange, true);
     window.removeEventListener("resize", onViewportChange);
+    window.removeEventListener("storage", onScaleMaybeChanged);
+    field.removeEventListener("focus", onScaleMaybeChanged);
     panel.removeEventListener("mousedown", onPanelPointerDown);
     panel.removeEventListener("click", onPanelClick);
     field.removeEventListener("keydown", onFieldKeyDown);

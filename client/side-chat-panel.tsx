@@ -11,6 +11,8 @@ import {
 } from "react-native";
 import { watchTurns } from "./actions";
 import type { ChatTurn } from "./format";
+import { controlHeights } from "./control";
+import { codeFont, fontPx, fontScale } from "./type";
 
 const MONO = Platform.select({
   web: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
@@ -106,8 +108,10 @@ export function SideChatPanel({ theme, layout, agentId, navigation }: PluginAgen
     [send],
   );
 
+  const scale = fontScale(theme);
   const styles = useMemo(() => {
     const pad = layout.compact ? 12 : 14;
+    const controls = controlHeights(layout);
     return {
       screen: { flex: 1, backgroundColor: theme.colors.surface0 },
       header: {
@@ -119,10 +123,10 @@ export function SideChatPanel({ theme, layout, agentId, navigation }: PluginAgen
         borderBottomWidth: 1,
         borderBottomColor: theme.colors.border,
       },
-      title: { flex: 1, color: theme.colors.foreground, fontSize: 13, fontWeight: "600" as const },
-      status: { color: theme.colors.foregroundMuted, fontSize: 12 },
-      link: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
-      linkText: { color: theme.colors.accent, fontSize: 12, fontWeight: "500" as const },
+      title: { flex: 1, color: theme.colors.foreground, fontSize: fontPx(scale, 13), fontWeight: "600" as const },
+      status: { color: theme.colors.foregroundMuted, fontSize: fontPx(scale, 12) },
+      link: { minHeight: controls.header, justifyContent: "center" as const, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 9999 },
+      linkText: { color: theme.colors.accent, fontSize: fontPx(scale, 12), fontWeight: "500" as const },
       list: { flex: 1 },
       listContent: { padding: pad, gap: 14 },
       userTurn: {
@@ -134,11 +138,11 @@ export function SideChatPanel({ theme, layout, agentId, navigation }: PluginAgen
         backgroundColor: theme.colors.surface2,
       },
       assistantTurn: { gap: 8 },
-      text: { color: theme.colors.foreground, fontSize: 13, lineHeight: 19 },
+      text: { color: theme.colors.foreground, fontSize: fontPx(scale, 13), lineHeight: fontPx(scale, 19) },
       quote: {
         color: theme.colors.foregroundMuted,
-        fontSize: 13,
-        lineHeight: 19,
+        fontSize: fontPx(scale, 13),
+        lineHeight: fontPx(scale, 19),
         paddingLeft: 9,
         borderLeftWidth: 2,
         borderLeftColor: theme.colors.border,
@@ -146,14 +150,13 @@ export function SideChatPanel({ theme, layout, agentId, navigation }: PluginAgen
       code: {
         color: theme.colors.foreground,
         fontFamily: MONO,
-        fontSize: 12,
-        lineHeight: 17,
+        ...codeFont(theme),
         padding: 8,
         borderRadius: 6,
         backgroundColor: theme.colors.surface1,
       },
-      muted: { color: theme.colors.foregroundMuted, fontSize: 12 },
-      error: { color: theme.colors.statusDanger, fontSize: 12, paddingHorizontal: pad },
+      muted: { color: theme.colors.foregroundMuted, fontSize: fontPx(scale, 12) },
+      error: { color: theme.colors.statusDanger, fontSize: fontPx(scale, 12), paddingHorizontal: pad },
       composer: {
         flexDirection: "row" as const,
         alignItems: "flex-end" as const,
@@ -164,7 +167,7 @@ export function SideChatPanel({ theme, layout, agentId, navigation }: PluginAgen
       },
       input: {
         flex: 1,
-        minHeight: 38,
+        minHeight: controls.md,
         maxHeight: 160,
         paddingHorizontal: 10,
         paddingVertical: 8,
@@ -173,17 +176,19 @@ export function SideChatPanel({ theme, layout, agentId, navigation }: PluginAgen
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface1,
         color: theme.colors.foreground,
-        fontSize: 13,
+        fontSize: fontPx(scale, 13),
       },
       send: {
+        minHeight: controls.md,
+        justifyContent: "center" as const,
         paddingHorizontal: 12,
         paddingVertical: 9,
-        borderRadius: 8,
+        borderRadius: 9999,
         backgroundColor: theme.colors.accent,
       },
-      sendText: { color: theme.colors.accentForeground, fontSize: 13, fontWeight: "600" as const },
+      sendText: { color: theme.colors.accentForeground, fontSize: fontPx(scale, 13), fontWeight: "600" as const },
     };
-  }, [theme, layout.compact]);
+  }, [theme, layout, scale]);
 
   const renderBlocks = (text: string) =>
     splitBlocks(text).map((block, index) => (

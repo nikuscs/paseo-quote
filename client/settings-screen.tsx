@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { MAX_FOLLOW_UPS, quoteSettings, type FollowUp } from "../shared/settings";
 import { defaultFollowUps, messages } from "./i18n";
+import { fontPx, fontScale } from "./type";
 
 interface Draft {
   /** The revision the draft was opened from; a save against a newer one is rejected. */
@@ -13,6 +14,7 @@ interface Draft {
 
 /** Settings → Plugins → Follow-up phrases: the buttons that insert a quote followed by a line. */
 export function FollowUpSettings({ theme }: PluginSurfaceProps) {
+  const scale = fontScale(theme);
   const { t } = useTranslation(messages);
   const settings = useSettings(quoteSettings);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -28,7 +30,7 @@ export function FollowUpSettings({ theme }: PluginSurfaceProps) {
 
   if (settings.status === "loading") return <Loading />;
   if (settings.status === "error") {
-    return <Text style={{ color: theme.colors.statusDanger }}>{t("settings.readFailed", { error: String(settings.error) })}</Text>;
+    return <Text style={{ color: theme.colors.statusDanger, fontSize: fontPx(scale, 14) }}>{t("settings.readFailed", { error: String(settings.error) })}</Text>;
   }
   if (settings.status === "invalid") {
     return (
@@ -91,7 +93,7 @@ export function FollowUpSettings({ theme }: PluginSurfaceProps) {
 
   return (
     <View style={{ gap: 16 }}>
-      <Text style={{ color: theme.colors.foregroundMuted, fontSize: 13, lineHeight: 19 }}>
+      <Text style={{ color: theme.colors.foregroundMuted, fontSize: fontPx(scale, 13), lineHeight: fontPx(scale, 19) }}>
         {t("settings.intro")}
       </Text>
       {draft.followUps.map((followUp, index) => (

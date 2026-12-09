@@ -58,4 +58,66 @@ describe("selection bar", () => {
     );
     expect((await bar.counts()).copyEvents).toBe(0);
   });
+
+  it("sizes its text from Settings → Appearance → Interface size, and follows a change while open", async () => {
+    const panel = (property) =>
+      bar.page
+        .locator("[data-paseo-quote]")
+        .evaluate((host, name) => getComputedStyle(host.shadowRoot.querySelector(name === "maxHeight" ? ".quote" : ".panel"))[name], property);
+    await bar.page.evaluate(() => window.getSelection().removeAllRanges());
+    // The fixture page is about:blank, which has no storage: stand in for the app's saved settings.
+    await bar.page.evaluate(() => {
+      window.savedSettings = new Map([["@paseo:app-settings", JSON.stringify({ uiBaseFontSize: 18 })]]);
+      window.realStorage = Object.getOwnPropertyDescriptor(window, "localStorage");
+      Object.defineProperty(window, "localStorage", {
+        configurable: true,
+        value: { getItem: (key) => window.savedSettings.get(key) ?? null, removeItem: (key) => window.savedSettings.delete(key) },
+      });
+    });
+    try {
+      await bar.select();
+      expect(parseFloat(await panel("fontSize"))).toBeCloseTo((13 * 18) / 14, 1);
+      expect(parseFloat(await panel("lineHeight"))).toBeCloseTo((18 * 18) / 14, 1);
+
+      // The reply card keeps its three quoted lines at the larger line.
+      await bar.page.locator("[data-paseo-quote] >> button[data-action=reply]").click();
+      expect(parseFloat(await panel("maxHeight"))).toBeCloseTo((54 * 18) / 14, 1);
+
+      // Interface size changes while the card stays open (another tab, or Settings and back): the card follows.
+      await bar.page.evaluate(() => {
+        window.savedSettings.set("@paseo:app-settings", JSON.stringify({ uiBaseFontSize: 21 }));
+        window.dispatchEvent(new Event("storage"));
+      });
+      expect(await panel("fontSize")).toBe("19.5px");
+
+      // A corrupt saved size is clamped to Paseo's 10–21 range.
+      await bar.page.evaluate(() => {
+        window.savedSettings.set("@paseo:app-settings", JSON.stringify({ uiBaseFontSize: 100 }));
+        window.dispatchEvent(new Event("storage"));
+      });
+      expect(await panel("fontSize")).toBe("19.5px");
+      await bar.page.keyboard.press("Escape");
+
+      await bar.page.evaluate(() => window.getSelection().removeAllRanges());
+      await bar.page.evaluate(() => localStorage.removeItem("@paseo:app-settings"));
+      await bar.select();
+      expect(await panel("fontSize")).toBe("13px");
+      expect(await panel("lineHeight")).toBe("18px");
+    } finally {
+      await bar.page.evaluate(() => {
+        if (window.realStorage) Object.defineProperty(window, "localStorage", window.realStorage);
+        else delete window.localStorage;
+      });
+    }
+  });
+
+  it("keeps its toolbar at Paseo's pointer size whatever the interface size", async () => {
+    await bar.page.evaluate(() => window.getSelection().removeAllRanges());
+    await bar.select();
+    const sizes = await bar.page.locator("[data-paseo-quote]").evaluate((host) => {
+      const box = (selector) => host.shadowRoot.querySelector(selector).getBoundingClientRect();
+      return { quote: box("[data-action=quote]").height, reply: box("[data-action=reply]"), glyph: box("[data-action=reply] svg").width };
+    });
+    expect(sizes).toEqual({ quote: 28, reply: expect.objectContaining({ width: 28, height: 28 }), glyph: 16 });
+  });
 });
